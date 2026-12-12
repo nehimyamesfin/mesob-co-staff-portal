@@ -6,6 +6,8 @@ from pathlib import Path
 
 HOST = "0.0.0.0"
 PORT = 8080
+STAFF_USER = "admin_mesob"
+STAFF_PASS = "Mesob#Staff2026!"
 FLAG_FILES = ("/flag", "/app/flag.txt")
 INDEX_FILE = Path(__file__).with_name("index.html")
 
@@ -70,6 +72,10 @@ class ChallengeHandler(BaseHTTPRequestHandler):
             password = request.get("password")
         except (AttributeError, json.JSONDecodeError, TypeError, ValueError):
             self.send_json(400, {"error": "Invalid request"})
+            return
+
+        if username != STAFF_USER or password != STAFF_PASS:
+            self.send_json(401, {"error": "Incorrect username or password"})
             return
 
         self.send_json(200, {"flag": self.server.dynamic_flag})
