@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mesob &amp; Co. | Ethiopian home goods, coffee and textiles</title>
+<style>
+:root{
+  --green:#0f3d33; --green2:#17594a; --saffron:#e9a820; --ink:#17201d; --muted:#5d6a66;
+  --bg:#f3f5f3; --card:#ffffff; --line:#dde3df; --red:#b8362f;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:var(--sans);color:var(--ink);background:var(--bg);line-height:1.55}
+a{color:inherit}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--saffron);outline-offset:2px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.notice{background:var(--green);color:#e8efe9;text-align:center;font-size:14px;padding:8px 12px}
+header.top{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.bar{display:flex;align-items:center;gap:28px;height:68px}
+.logo{font-family:var(--serif);font-size:26px;font-weight:700;color:var(--green);text-decoration:none;letter-spacing:.2px}
+.logo span{color:var(--saffron)}
+nav{display:flex;gap:22px;flex:1}
+nav a{text-decoration:none;font-size:15px;color:var(--muted)}
+nav a:hover{color:var(--green)}
+.cartbtn{background:var(--green);color:#fff;border:0;border-radius:999px;padding:9px 18px;font-weight:600}
+.cartbtn b{background:var(--saffron);color:var(--ink);border-radius:999px;padding:1px 8px;margin-left:8px}
+.hero{background:var(--green);color:#fff;position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:0;opacity:.14;
+  background:
+   repeating-linear-gradient(45deg,transparent 0 14px,#e9a820 14px 16px),
+   repeating-linear-gradient(-45deg,transparent 0 14px,#e9a820 14px 16px)}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center;padding-top:72px;padding-bottom:72px}
+.hero h1{font-family:var(--serif);font-size:clamp(34px,5vw,56px);line-height:1.08;margin:0 0 16px;font-weight:700}
+.hero p{font-size:18px;max-width:46ch;color:#d3e0d9;margin:0 0 28px}
+.btn{display:inline-block;background:var(--saffron);color:var(--ink);font-weight:700;border:0;border-radius:8px;padding:13px 24px;text-decoration:none}
+.btn.ghost{background:transparent;color:#fff;border:1px solid #ffffff66;margin-left:10px}
+.basket{justify-self:center;width:min(300px,70vw);aspect-ratio:1;border-radius:50%;
+  background:radial-gradient(circle at 50% 50%,#17594a 0 38%,transparent 38.5%),
+  repeating-conic-gradient(from 0deg,#e9a820 0 10deg,#b97f0c 10deg 20deg);
+  box-shadow:0 0 0 10px #ffffff14,0 24px 60px #0006;display:grid;place-items:center;font-size:96px}
+section{padding:56px 0}
+h2{font-family:var(--serif);font-size:32px;margin:0 0 6px;color:var(--green)}
+.sub{color:var(--muted);margin:0 0 28px}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:26px}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 16px;font-size:14px}
+.chip.on{background:var(--green);color:#fff;border-color:var(--green)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:22px}
+.prod{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.thumb{height:170px;display:grid;place-items:center;font-size:68px}
+.pb{padding:16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.pb h3{margin:0;font-size:17px}
+.pb .meta{color:var(--muted);font-size:13px}
+.pb .row{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:10px}
+.price{font-weight:700;font-size:18px;color:var(--green)}
+.add{background:var(--card);border:1.5px solid var(--green);color:var(--green);border-radius:8px;padding:7px 14px;font-weight:600}
+.add:hover{background:var(--green);color:#fff}
+.trust{background:var(--card);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:32px 0}
+.trust .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:20px}
+.trust b{display:block;color:var(--green)}
+.trust span{color:var(--muted);font-size:14px}
+footer{background:#0b2a23;color:#a9bdb5;padding:40px 0 30px;font-size:14px}
+footer .cols{display:flex;gap:48px;flex-wrap:wrap;justify-content:space-between}
+footer h4{color:#fff;margin:0 0 10px;font-size:15px}
+footer a{display:block;text-decoration:none;margin:5px 0}
+footer a:hover{color:#fff}
+.staff{background:none;border:0;color:#7f968d;padding:0;font-size:13px;text-decoration:underline;margin-top:18px}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(30px);background:var(--ink);color:#fff;padding:11px 20px;border-radius:8px;opacity:0;pointer-events:none;transition:.25s}
+.toast.show{opacity:1;transform:translateX(-50%)}
+.modal{position:fixed;inset:0;background:#0009;display:none;place-items:center;z-index:20;padding:16px}
+.modal.open{display:grid}
+.dlg{background:var(--card);border-radius:14px;padding:28px;width:min(400px,100%)}
+.dlg h3{font-family:var(--serif);font-size:24px;margin:0 0 4px;color:var(--green)}
+.dlg label{display:block;font-size:14px;font-weight:600;margin:14px 0 5px}
+.dlg input{width:100%;padding:11px 12px;border:1px solid #b9c4bf;border-radius:8px;font:inherit}
+.dlg .err{color:var(--red);font-size:14px;min-height:20px;margin-top:10px}
+.dlg .acts{display:flex;gap:10px;margin-top:8px}
+.dlg .btn{border-radius:8px;cursor:pointer}
+.dlg .cancel{background:#e7ece9}
+/* staff dashboard */
+#admin{display:none}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px;margin:20px 0 28px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+.stat small{color:var(--muted)}
+.stat div{font-size:28px;font-weight:700;color:var(--green)}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+th,td{padding:11px 14px;text-align:left;border-bottom:1px solid var(--line);font-size:14px}
+th{background:#eaf0ec;color:var(--green)}
+.tablewrap{overflow-x:auto}
+.token{background:#fff8e1;border:1px solid var(--saffron);border-radius:12px;padding:18px;margin:0 0 24px}
+.token code{display:block;margin-top:8px;font-size:17px;word-break:break-all;font-weight:700}
+@media (max-width:760px){
+  .hero .wrap{grid-template-columns:1fr;padding-top:48px;padding-bottom:48px}
+  .basket{display:none} nav{display:none}
+}
+@media (prefers-reduced-motion:reduce){.toast{transition:none}}
+</style>
+</head>
+<body>
+
+<!-- ============ STOREFRONT ============ -->
+<div id="store">
+  <div class="notice">Free delivery in Addis Ababa on orders over ETB 2,500</div>
+  <header class="top">
+    <div class="wrap bar">
+      <a class="logo" href="#">Mesob<span>&amp;</span>Co.</a>
+      <nav>
+        <a href="#shop">Coffee</a><a href="#shop">Textiles</a><a href="#shop">Tableware</a><a href="#shop">Gifts</a>
+      </nav>
+      <button class="cartbtn" id="cartbtn" aria-label="Cart">Cart<b id="count">0</b></button>
+    </div>
+  </header>
+
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <h1>Made by hand in Ethiopia. Made to be used every day.</h1>
+        <p>Woven baskets, clay jebenas, cotton shemma and single-origin coffee, bought directly from the artisans and cooperatives who make them.</p>
+        <a class="btn" href="#shop">Shop the collection</a><a class="btn ghost" href="#story">Our makers</a>
+      </div>
+      <div class="basket" aria-hidden="true">☕</div>
+    </div>
+  </div>
+
+  <section id="shop">
+    <div class="wrap">
+      <h2>Bestsellers this month</h2>
+      <p class="sub">Restocked weekly from our partner workshops in Addis, Jimma and Harar.</p>
+      <div class="chips"><span class="chip on">All</span><span class="chip">Coffee</span><span class="chip">Textiles</span><span class="chip">Tableware</span><span class="chip">Gifts</span></div>
+      <div class="grid" id="grid"></div>
+    </div>
+  </section>
+
+  <div class="trust" id="story">
+    <div class="wrap">
+      <div><b>Paid fairly, every order</b><span>We pay cooperatives above the local market rate.</span></div>
+      <div><b>Delivery in 2 to 4 days</b><span>Addis Ababa, Adama, Hawassa and Bahir Dar.</span></div>
+      <div><b>30-day returns</b><span>Unused items, original packaging, no questions.</span></div>
+      <div><b>Pay your way</b><span>Telebirr, CBE Birr, cards or cash on delivery.</span></div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="wrap">
+      <div class="cols">
+        <div><h4>Mesob &amp; Co.</h4>Bole Road, Addis Ababa<br>hello@mesob-co.example</div>
+        <div><h4>Help</h4><a href="#">Shipping</a><a href="#">Returns</a><a href="#">Contact us</a></div>
+        <div><h4>Company</h4><a href="#">About</a><a href="#story">Our makers</a><a href="#">Wholesale</a></div>
+      </div>
+      <button class="staff" id="staffbtn">Staff portal</button>
+    </div>
+  </footer>
+</div>
+
+<!-- ============ STAFF LOGIN ============ -->
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mt">
+  <div class="dlg">
+    <h3 id="mt">Staff sign in</h3>
+    <div style="color:var(--muted);font-size:14px">Mesob &amp; Co. back office. Authorised staff only.</div>
+    <label for="u">Username</label><input id="u" autocomplete="off">
+    <label for="p">Password</label><input id="p" type="password" autocomplete="off">
+    <div class="err" id="err" role="alert"></div>
+    <div class="acts"><button class="btn" id="go">Sign in</button><button class="btn cancel" id="cancel">Cancel</button></div>
+  </div>
+</div>
+
+<!-- ============ STAFF DASHBOARD ============ -->
+<div id="admin">
+  <header class="top"><div class="wrap bar">
+    <a class="logo" href="#">Mesob<span>&amp;</span>Co. <small style="font-size:14px;color:var(--muted);font-family:var(--sans)">Back office</small></a>
+    <nav></nav><button class="cartbtn" id="logout">Sign out</button></div></header>
+  <section><div class="wrap">
+    <h2>Dashboard</h2>
+    <p class="sub">Signed in as <b id="who"></b></p>
+    <div class="token"><b>Security audit token</b> (issued to the site administrator, do not share)<code id="flag"></code></div>
+    <div class="stats">
+      <div class="stat"><small>Orders today</small><div>38</div></div>
+      <div class="stat"><small>Revenue today</small><div>ETB 96,420</div></div>
+      <div class="stat"><small>Pending shipments</small><div>11</div></div>
+      <div class="stat"><small>Low stock items</small><div>4</div></div>
+    </div>
+    <h2 style="font-size:24px">Recent orders</h2>
+    <div class="tablewrap"><table>
+      <tr><th>Order</th><th>Customer</th><th>Items</th><th>Total</th><th>Status</th></tr>
+      <tr><td>#10482</td><td>Rahel S.</td><td>Jebena set, Yirgacheffe 1kg</td><td>ETB 3,150</td><td>Shipped</td></tr>
+      <tr><td>#10481</td><td>Abel K.</td><td>Mesob basket (large)</td><td>ETB 4,800</td><td>Packing</td></tr>
+      <tr><td>#10480</td><td>Tsion W.</td><td>Shemma scarf x2</td><td>ETB 2,300</td><td>Delivered</td></tr>
+      <tr><td>#10479</td><td>Henok B.</td><td>Harar coffee 500g</td><td>ETB 950</td><td>Delivered</td></tr>
+    </table></div>
+  </div></section>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+/* ---------- storefront ---------- */
+const PRODUCTS = [
+  {n:"Clay jebena coffee set",c:"Tableware",p:2450,e:"🏺",bg:"#f1d9b5",m:"Jebena, 6 cups, tray"},
+  {n:"Yirgacheffe, whole bean 1kg",c:"Coffee",p:1650,e:"☕",bg:"#d9c3a8",m:"Washed, floral, medium roast"},
+  {n:"Handwoven mesob basket",c:"Tableware",p:4800,e:"🧺",bg:"#f3e0a1",m:"Grass and leather, large"},
+  {n:"Shemma cotton scarf",c:"Textiles",p:1150,e:"🧣",bg:"#cfe3d6",m:"Hand-spun, tibeb border"},
+  {n:"Harar coffee, 500g",c:"Coffee",p:950,e:"🫘",bg:"#e6cfc0",m:"Natural process, fruity"},
+  {n:"Leather messenger bag",c:"Gifts",p:5900,e:"👜",bg:"#e2c8a0",m:"Vegetable-tanned, Addis-made"},
+  {n:"Cotton gabi throw",c:"Textiles",p:3200,e:"🛏️",bg:"#d6e0ea",m:"Four-layer, 180 x 220 cm"},
+  {n:"Berbere spice jar",c:"Gifts",p:420,e:"🌶️",bg:"#f0c9bd",m:"Ground in small batches"}
+];
+const fmt = n => "ETB " + n.toLocaleString("en-US");
+const grid = document.getElementById("grid");
+grid.innerHTML = PRODUCTS.map((x,i)=>`
+  <article class="prod"><div class="thumb" style="background:${x.bg}" aria-hidden="true">${x.e}</div>
+  <div class="pb"><h3>${x.n}</h3><div class="meta">${x.m}</div>
+  <div class="row"><span class="price">${fmt(x.p)}</span><button class="add" data-i="${i}">Add to cart</button></div></div></article>`).join("");
+let cart = 0;
+const toast = m => { const t=document.getElementById("toast"); t.textContent=m; t.classList.add("show"); setTimeout(()=>t.classList.remove("show"),1800); };
+grid.addEventListener("click", e => {
+  const b = e.target.closest(".add"); if(!b) return;
+  cart++; document.getElementById("count").textContent = cart;
+  toast(PRODUCTS[b.dataset.i].n + " added to cart");
+});
+document.getElementById("cartbtn").onclick = () => toast(cart ? cart + " item(s) in your cart" : "Your cart is empty");
+
+/* ---------- staff portal ---------- */
+const modal = document.getElementById("modal"), err = document.getElementById("err");
+const openM = () => { modal.classList.add("open"); err.textContent=""; document.getElementById("u").focus(); };
+const closeM = () => modal.classList.remove("open");
+document.getElementById("staffbtn").onclick = openM;
+document.getElementById("cancel").onclick = closeM;
+modal.addEventListener("keydown", e => { if(e.key==="Escape") closeM(); if(e.key==="Enter") login(); });
+
+async function login(){
+  const u = document.getElementById("u").value.trim(), p = document.getElementById("p").value;
+  err.textContent = "";
+  try {
+    const response = await fetch("/api/login", {
+      method: "POST",
+      headers: {"Content-Type":"application/json"},
+      body: JSON.stringify({username:u, password:p})
+    });
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.error || "Incorrect username or password.");
+
+    closeM();
+    document.getElementById("who").textContent = u;
+    document.getElementById("flag").textContent = data.flag;
+    document.getElementById("store").style.display = "none";
+    document.getElementById("admin").style.display = "block";
+    window.scrollTo(0,0);
+  } catch (e) {
+    err.textContent = e.message || "Incorrect username or password. Check your details and try again.";
+  }
+}
+document.getElementById("go").onclick = login;
+document.getElementById("logout").onclick = () => {
+  document.getElementById("admin").style.display = "none";
+  document.getElementById("store").style.display = "block";
+  document.getElementById("p").value = "";
+};
+</script>
+</body>
+</html>
