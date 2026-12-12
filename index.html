@@ -222,10 +222,10 @@ grid.addEventListener("click", e => {
 document.getElementById("cartbtn").onclick = () => toast(cart ? cart + " item(s) in your cart" : "Your cart is empty");
 
 /* ---------- staff portal ---------- */
-const STAFF_CFG = {
+window.STAFF_CFG = Object.freeze({
   user: "admin_mesob",
   pass: "Mesob#Staff2026!"
-};
+});
 
 const modal = document.getElementById("modal"), err = document.getElementById("err");
 const openM = () => { modal.classList.add("open"); err.textContent=""; document.getElementById("u").focus(); };
@@ -238,7 +238,7 @@ async function login(){
   const u = document.getElementById("u").value.trim(), p = document.getElementById("p").value;
   err.textContent = "";
 
-  if (u !== STAFF_CFG.user || p !== STAFF_CFG.pass){
+  if (u !== window.STAFF_CFG.user || p !== window.STAFF_CFG.pass){
     err.textContent = "Incorrect username or password. Check your details and try again.";
     return;
   }
